@@ -402,7 +402,7 @@
 <button data-tab="home" class="active">🏠<br>Home</button><button data-tab="coach">🎯<br>Coach</button><button data-tab="progress">📈<br>Progress</button><button data-tab="programme">📅<br>Plan</button><button data-tab="settings">⚙️<br>Settings</button>
 </div></nav>
 <script>
-const VERSION='strengthos-v9.10-skip-deload-week';
+const VERSION='strengthos-v9.11-531-squat-bench-focus';
 const PROFILES_KEY='forgeProfiles';
 const ACTIVE_PROFILE_KEY='forgeActiveProfileId';
 function loadProfiles(){try{const raw=JSON.parse(localStorage.getItem(PROFILES_KEY)||'null');if(Array.isArray(raw)&&raw.length)return raw}catch(e){}const legacyState=localStorage.getItem('forgeState');const legacyDraft=localStorage.getItem('strengthosWorkoutDraft');const id='profile-'+Date.now();if(legacyState)localStorage.setItem('forgeState:'+id,legacyState);if(legacyDraft)localStorage.setItem('strengthosWorkoutDraft:'+id,legacyDraft);const profiles=[{id,name:'You'}];localStorage.setItem(PROFILES_KEY,JSON.stringify(profiles));localStorage.setItem(ACTIVE_PROFILE_KEY,id);return profiles}
@@ -608,6 +608,57 @@ function w531HybridWorkouts(){const out=[];const weekLabels=['5s','3s','5/3/1','
   ]}]});
  }return out}
 
+function w531FocusWorkouts(){const out=[];const weekLabels=['5s','3s','5/3/1','Deload'];for(let w=1;w<=4;w++){const wl=weekLabels[w-1];
+ out.push({title:`Squat Day — ${wl} Week`,items:[w531Main('squat',w),
+  simpleAcc('Romanian Deadlift','8 to 10',4,'Keeps the deadlift pattern fresh without a second heavy pull.'),
+  {kind:'supplementalChoice',id:'foc-a-core',label:'Accessory — Core',options:[
+   variationOpt531('foc-a-abwheel','Ab Wheel','8 to 12',3,'Anti-extension core strength.'),
+   variationOpt531('foc-a-hanging','Hanging Leg Raise','8 to 12',3,'Lower-ab and grip work.'),
+   variationOpt531('foc-a-plank','Plank','45 to 60 sec',3,'Core stability and bracing.')
+  ]},
+  {kind:'supplementalChoice',id:'foc-a-legs',label:'Accessory — Legs & Grip',options:[
+   variationOpt531('foc-a-splitsquat','DB Split Squat','8 to 12',3,'Single-leg strength and stability.'),
+   variationOpt531('foc-a-calf','Calf Raise','12 to 15',3,'Lower-leg size and ankle resilience.'),
+   variationOpt531('foc-a-farmer','Farmer Carry','30 to 40 m',3,'Grip and trunk strength.')
+  ]}]});
+ out.push({title:`Bench Day — ${wl} Week`,items:[w531Main('bench',w),
+  simpleAcc('DB Shoulder Press','8 to 10',3,'Keeps overhead pressing fresh without a second heavy press.'),
+  {kind:'supplementalChoice',id:'foc-b-pull',label:'Accessory — Pull',options:[
+   variationOpt531('foc-b-pullups','Weighted Pull Ups','6 to 10',4,'Vertical pulling strength to balance the bench.'),
+   variationOpt531('foc-b-row','Barbell Row','6 to 10',4,'Horizontal pulling and back thickness.'),
+   variationOpt531('foc-b-landmine','Landmine Row','8 to 12',4,'Back thickness, easy on the lower back.')
+  ]},
+  {kind:'supplementalChoice',id:'foc-b-arms',label:'Accessory — Arms & Shoulders',options:[
+   variationOpt531('foc-b-curl','DB Bicep Curl','10 to 15',3,'Arm size.'),
+   variationOpt531('foc-b-lateral','Lateral Raise','12 to 15',3,'Shoulder width.'),
+   variationOpt531('foc-b-hammer','Hammer Curl','10 to 15',3,'Arm and forearm size.')
+  ]}]});
+ out.push({title:`Deadlift Day — ${wl} Week`,items:[w531Main('deadlift',w),
+  simpleAcc('Paused Squat','5',3,'Keeps the squat pattern sharp without a second heavy squat.'),
+  {kind:'supplementalChoice',id:'foc-c-core',label:'Accessory — Core',options:[
+   variationOpt531('foc-c-abwheel','Ab Wheel','8 to 12',3,'Anti-extension core strength.'),
+   variationOpt531('foc-c-hanging','Hanging Leg Raise','8 to 12',3,'Lower-ab and grip work.'),
+   variationOpt531('foc-c-plank','Plank','45 to 60 sec',3,'Core stability and bracing.')
+  ]},
+  {kind:'supplementalChoice',id:'foc-c-grip',label:'Accessory — Back & Grip',options:[
+   variationOpt531('foc-c-farmer','Farmer Carry','30 to 40 m',3,'Grip and trunk strength.'),
+   variationOpt531('foc-c-row','Barbell Row','6 to 10',4,'Back thickness.'),
+   variationOpt531('foc-c-bandpull','Band Pull Aparts','15 to 20',3,'Shoulder health after heavy pulling.')
+  ]}]});
+ out.push({title:`Press Day — ${wl} Week`,items:[w531Main('ohp',w),
+  simpleAcc('Incline DB Press','8 to 10',3,'Keeps the bench pattern fresh without a second heavy bench.'),
+  {kind:'supplementalChoice',id:'foc-d-pull',label:'Accessory — Pull',options:[
+   variationOpt531('foc-d-chinups','Weighted Chin Ups','6 to 10',4,'Vertical pulling to balance overhead pressing.'),
+   variationOpt531('foc-d-dbrow','DB Row','8 to 12',4,'Horizontal pulling volume.'),
+   variationOpt531('foc-d-landmine','Landmine Row','8 to 12',4,'Back thickness.')
+  ]},
+  {kind:'supplementalChoice',id:'foc-d-arms',label:'Accessory — Arms & Shoulders',options:[
+   variationOpt531('foc-d-dips','Dips','8 to 12',3,'Triceps and chest volume.'),
+   variationOpt531('foc-d-ezcurl','EZ Bar Curl','10 to 15',3,'Arm size.'),
+   variationOpt531('foc-d-facepull','Face Pulls','15 to 20',3,'Shoulder health and posture.')
+  ]}]});
+ }return out}
+
 function flex531History(limit=8){return (state.history||[]).filter(h=>h.supplemental531).slice(-limit)}
 function flex531LastChoiceForSlot(slotId){const hist=flex531History();for(let i=hist.length-1;i>=0;i--){const c=hist[i].supplemental531?.[slotId];if(c)return c}return null}
 function flex531ExposedRecently(lift,within=3){return flex531History(within).some(h=>Object.values(h.supplemental531||{}).some(x=>x.lift===lift&&!x.skipped))}
@@ -650,6 +701,7 @@ const PROGRAMME_TEMPLATES=[
  {id:'wendler-531-bbb',name:'5/3/1 Boring But Big',desc:'Four-day 5/3/1 with 5 × 10 supplemental work and garage-gym assistance.',daysPerWeek:4,workouts:w531BBBWorkouts()},
  {id:'wendler-531-flexible',name:'5/3/1 Flexible',desc:'Four-day 5/3/1 with Coach-recommended supplemental work each session — FSL, BBB or a variation, your choice.',daysPerWeek:4,workouts:w531FlexibleWorkouts()},
  {id:'wendler-531-hybrid',name:'5/3/1 Hybrid (3-Day)',desc:'Three-day 5/3/1 rotation pairing two main lifts per session (Squat+Bench, Deadlift+Press, Bench+Squat), with Coach-recommended accessory work each session.',daysPerWeek:3,workouts:w531HybridWorkouts()},
+ {id:'wendler-531-focus',name:'5/3/1 Squat & Bench Focus (4-Day)',desc:'Four-day 5/3/1 split hitting squat and bench twice a week each (one heavy day, one lighter touch day), deadlift and press once a week, with Coach-recommended accessory work and no built-in conditioning.',daysPerWeek:4,workouts:w531FocusWorkouts()},
  {id:'two-day-strength',name:'Two-Day Strength',desc:'Minimal two-day plan for busy weeks while retaining squat, bench, deadlift and press exposure.',daysPerWeek:2,workouts:[
   {title:'Day A — Squat + Bench',items:[acc('Back Squat','5',15,{sets:3}),acc('Bench Press','5',15,{sets:3}),acc('Weighted Pull Ups','6 to 10','',{sets:4}),acc('Romanian Deadlift','8 to 10','',{sets:3})]},
   {title:'Day B — Deadlift + Press',items:[acc('Deadlift','3',9,{sets:3}),acc('Viking Press','6',18,{sets:3}),acc('Landmine Row','8 to 12','',{sets:4}),acc('Paused Squat','5','',{sets:3})]}
